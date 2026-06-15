@@ -8,9 +8,9 @@ import tensorflow as tf
 app = FastAPI(title="Anomaly Detection API")
 
 # Carregamento em memória no boot da API
-scaler = joblib.load("../models/scaler.pkl")
-threshold = float(joblib.load("../models/threshold.pkl"))
-model = tf.keras.models.load_model("../models/autoencoder.keras")
+scaler = joblib.load("models/scaler.pkl")
+threshold = float(joblib.load("models/threshold.pkl"))
+model = tf.keras.models.load_model("models/autoencoder.keras")
 
 @app.get("/health")
 def health_check():
